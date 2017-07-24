@@ -9,7 +9,7 @@ Fortunately, there is a work around.  Setup a VPN.  This requires moderate compu
 
 * Odroid C1+ (or greater, but this works perfectly, so why spend more?)
 * Power supply (USB or AC)
-* 8GB microSD or higher.  You can also get an EEMC card, which is much faster to load the OS.  If you get one, don't forget to purchase the microSD adapter as well.  If you go the EEMC router, you will also need a USB-microSD reader that works with an EEMC card.  [Transcend](https://www.amazon.com/dp/B009D79VH4/ref=cm_sw_r_cp_tai_FbeDzbW59Y8A4) makes one.
+* 8GB microSD or higher.  You can also get an EEMC card, which is much faster to load the OS.  If you get one, don't forget to purchase the microSD adapter as well.  If you go the EEMC route, you will also need a USB-microSD reader that works with an EEMC card.  [Transcend](https://www.amazon.com/dp/B009D79VH4/ref=cm_sw_r_cp_tai_FbeDzbW59Y8A4) makes one.
 * Case (optional, but for $5, why not?)
 
 When you get your odroid unit, the first thing you should do is take a backup image of your SD card.  I suggest [USB Image Tool](http://www.alexpage.de/usb-image-tool/) which will both create and restore an `img` file to your microSD/EEMC.
