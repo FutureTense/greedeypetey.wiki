@@ -18,6 +18,8 @@ You will also need a program to "remote" into your odroid unit.  [PuTTY](https:/
 
 **N.B.** Before you to ahead and buy anything, make sure your cable company has an app that lets you watch live programming.  I tested this VPN setup with Comcast's *Xfinity Stream* app.
 
+In case you are wondering -- yes, this is perfectly legal.  You paid for your cable subscription, you have a right to view the content *anywhere* you wish.  What is illegal is to watch [MLB Streams](https://www.reddit.com/r/MLBStreams/), so don't watch them (cough cough).
+
 Setting up a VPN
 ===================
 
