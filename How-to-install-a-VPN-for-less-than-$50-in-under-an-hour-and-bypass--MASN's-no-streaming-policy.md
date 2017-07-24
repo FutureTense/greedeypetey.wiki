@@ -115,7 +115,7 @@ Now create a security certificate
 
     pivpn add nopass
 
-When it asks for a name for your client certificate, give it one, e.g. AngelosSucks.
+When it asks for a name for your client certificate, give it one, e.g. `AngelosSucks`.
 
 Now issue the following command (replace the value with your email address and the name of your cert)
 
