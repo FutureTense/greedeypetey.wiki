@@ -39,7 +39,7 @@ Install curl
 
 Optional - Install Pihole
 ====================
-Pihole is only needed if you wish to use it for DNS resolution.  If all you care about is using this to get a VPN running, you can skip this step.
+Pihole is only needed if you wish to use it for DNS resolution.  This allows you to give names to devices in your network and access them via this name over the VPN. If all you care about is using this to get a VPN running to trick your cable provider thinking you are "in home", you can skip this step.
 
 	curl -sSL https://install.pi-hole.net | bash
 
