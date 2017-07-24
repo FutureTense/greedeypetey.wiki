@@ -16,6 +16,7 @@ When you get your odroid unit, the first thing you should do is take a backup im
 
 You will also need a program to "remote" into your odroid unit.  [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) works well.  I also recommend using your router's **reserved ip** feature (it may be called something else) which uses the odroid's MAC address to identify it and always assign the same ip address to your odroid.  That way you know the ip address of your odroid never changes.
 
+**N.B.** Before you to ahead and buy anything, make sure your cable company has an app that lets you watch live programming.  I tested this VPN setup with Comcast's *Xfinity Stream* app.
 
 Setting up a VPN
 ===================
