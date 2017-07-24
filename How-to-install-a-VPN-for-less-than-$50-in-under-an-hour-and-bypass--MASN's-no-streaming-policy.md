@@ -1,7 +1,7 @@
 Greedy Petey
 =================================
 
-Every MLB team allows for you to stream their games from mobile devices except two.  Guess which ones?  Hint:  The network is owned and controlled by that Castro loving a-hole named Angelos.  The rest of MLB teams allows you to stream games if you can prove you subscribe to cable in their respective broadcast system.  This is done by logging into their streaming program with your cable account.  You might be already saying, _Hey, I can view MASN from my cable company's app, why am I reading this?_  Even if your cable provider has a mobile streaming application, they block access to certain channels unless your device is on the same network as your cable box.  Unless you never leave your house, God-fearing Nationals fans are shit-out-of-luck.  
+Every MLB team allows for you to stream their games from mobile devices except two.  Guess which ones?  Hint:  The network is owned and controlled by that Castro loving asshole named Angelos.  The rest of MLB teams allows you to stream games if you can prove you subscribe to cable in their respective broadcast system.  This is done by logging into their streaming program with your cable account.  You might be already saying, _Hey, I can view MASN from my cable company's app, why am I reading this?_  Even if your cable provider has a mobile streaming application, they block access to certain channels unless your device is on the same network as your cable box.  Unless you never leave your house, God-fearing Nationals fans are shit-out-of-luck.  
 
 _Except_ if you have a VPN, which allows you to connect to your home network -- as if you have never left home.  Note this does not work for Oriole's games because they suck and we hate them.
 
