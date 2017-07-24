@@ -133,5 +133,6 @@ Are you connected? Now check your [WAN IP address](https://www.google.com/#q=my+
 
 Now go open up your cable's mobile application and browse to MASN.  Congratulations!  You have now bypassed your cable providers out-of-home viewing restrictions. Enjoy streaming the Nationals anywhere you go.  Don't forget to give Greedy Petey the finger every time you use it.
 
-
-Support:  If you have a problem, you can open an issue [here](https://github.com/FutureTense/greedeypetey/issues).  I might even read it.
+Support
+=================================
+If you have a problem, you can open an issue [here](https://github.com/FutureTense/greedeypetey/issues).  I might even read it.
