@@ -91,6 +91,11 @@ Follow the defaults until you get to the DNS provider.  If you installed `Pihole
 
 You will need some way of getting your OpenVPN certificates off of your system.  The easiest way to do this is to mail them from the command prompt.  If you don't already have a Gmail account, set one up.  You may wish to setup a new one just for mailing certificates.
 
+Getting certificates off your VPN box
+==========================
+
+You need a way to get your client certificates off your VPN device.  You could setup a FTP or other type of server, but why go through the hassle?  Just email them to yourself.
+
 Install ssmtp
 
 	apt-get install ssmtp
@@ -115,7 +120,11 @@ Add these lines (changing `username` and `password` to their appropriate values)
 
 Configure your gmail account to [allow less secure apps](https://support.google.com/accounts/answer/6010255?hl=en) to access your account.
 
-Now create a security certificate
+Creating a VPN Client certificate.
+
+Now create a security certificate.  Create as many as you like, though your performance will suffer as the number of connections increase.  You can always revoke them later. See [PiVPN](http://www.pivpn.io/) for detailed instructions.
+
+Create a client certificate.
 
     pivpn add nopass
 
