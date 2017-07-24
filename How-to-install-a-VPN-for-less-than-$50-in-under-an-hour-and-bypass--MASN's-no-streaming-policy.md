@@ -123,6 +123,10 @@ Now issue the following command (replace the value with your email address and t
 
     mpack -s subject /home/odroid/ovpns/AngelosSucks.ovpn mail@example.com
 
+Setup your router
+=============================
+Configure port forwarding on your router to forward port 1194 (UDP) to the IP address of your odroid.  If you setup `Pihole` change your DNS settings to point one of the DNS entries to this IP as well.
+
 Setup your Client to use OpenVPN
 ==============================
 
