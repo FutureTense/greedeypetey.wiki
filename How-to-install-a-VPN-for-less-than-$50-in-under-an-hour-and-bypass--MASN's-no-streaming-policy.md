@@ -20,6 +20,8 @@ You will also need a program to "remote" into your odroid unit.  [PuTTY](https:/
 
 In case you are wondering -- yes, this is perfectly legal.  You paid for your cable subscription, you have a right to view the content *anywhere* you wish.  What is illegal is to watch [MLB Streams](https://www.reddit.com/r/MLBStreams/), so don't watch them (cough cough).
 
+Also note, you need to substitute `172.16.0.65` in this guide with your odroid's IP address.
+
 Setting up a VPN
 ===================
 
