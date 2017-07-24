@@ -1,1 +1,132 @@
-Welcome to the greedeypetey wiki!
+Greedy Petey
+=================================
+
+Every MLB team allows for you to stream their games from mobile devices except two.  Guess which ones?  Hint:  The network is owned and controlled by that Castro loving a-hole named Angelos.  The rest of MLB teams allows you to stream games if you can prove you subscribe to cable in their respective broadcast system.  This is done by logging into their streaming program with your cable account.  You might be already saying, "Hey, I can view MASN from my cable company's app, why am I reading this?"  Even if your cable provider has a mobile streaming application, they block access to certain channels unless your device is on the same network as your cable box.  Unless you never leave your house, God-fearing Nationals fans are shit-out-of-luck.  Except if you have a VPN, which allows you to connect to your home network -- as if you have never left home.  Note this does not work for Oriole's games because they suck and we hate them.
+
+Fortunately, there is a work around.  Setup a VPN.  This requires moderate computer skills and should take about an hour to setup, not counting the time waiting to generate security certificates.  You need a desktop computer (I'm writing this assuming you use windows, but any OS works, you just need to find the utilities for that OS) a bit of patience and a cheap single-board-computer.  Your bandwidth speed on your ISP needs to be at least 5MB for upload speeds.  Most broadband ISPs have this.  Note, some of you may have a Rasberry Pi lying around and might be tempted to use this.  **STOP**.  Raspberry Pi units have their Ethernet go through the on board USB, so I don't recommend them as they will be too slow to stream well.  Instead, I suggest using an odroid.  You can purchase one from [here](http://www.hardkernel.com/main/shop/good_list.php?lang=en) (you may need to scroll down to see the C1 option).  You will need:
+
+* Odroid C1+ (or greater, but this works perfectly, so why spend more?)
+* Power supply (USB or AC)
+* 8GB microSD or higher.  You can also get an EEMC card, which is much faster to load the OS.  If you get one, don't forget to purchase the microSD adapter as well.  If you go the EEMC router, you will also need a USB-microSD reader that works with an EEMC card.  [Transcend](https://www.amazon.com/dp/B009D79VH4/ref=cm_sw_r_cp_tai_FbeDzbW59Y8A4) makes one.
+* Case (optional, but for $5, why not?)
+
+When you get your odroid unit, the first thing you should do is take a backup image of your SD card.  I suggest [USB Image Tool](http://www.alexpage.de/usb-image-tool/) which will both create and restore an `img` file to your microSD/EEMC.
+
+You will also need a program to "remote" into your odroid unit.  [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) works well.  I also recommend using your router's **reserved ip** feature (it may be called something else) which uses the odroid's MAC address to identify it and always assign the same ip address to your odroid.  That way you know the ip address of your odroid never changes.
+
+
+Setting up a VPN
+===================
+
+Before you get started, you need to make sure you have a DDNS address.  Most modern routers have such a feature built into them so you can use an easily remembered address, such as `mynetwork.freedns.com` to find the public WAN IP address of your router.  There are several free DDNS services out there.  Get an account on one your router supports and set your router up before continuing.
+
+Note: When using the `nano` text editor, use the <CTRL> keys to save and edit.  For example, you can press `<ctrl>-x` to quit the program and have the option of saving any changes you may have made. 
+
+First, update your OS
+
+	apt-get update
+
+Install curl
+
+	apt-get install curl
+
+Optional - Install Pihole
+====================
+Pihole is only needed if you wish to use it for DNS resolution.  If all you care about is using this to get a VPN running, you can skip this step.
+
+	curl -sSL https://install.pi-hole.net | bash
+
+Now change your router's DNS setting to point to the ip address of your odroid.  It may look something like this.  Note the second line, which points to Google's DNS server
+
+    172.168.0.75
+    8.8.4.4
+
+Follow the default prompts until you get to the part about setting the upstream provider.  Select `Custom` and enter the following:
+    172.16.0.75,8.8.4.4
+    
+Follow the default prompts until you get to `Select Protocols` and disable Ipv6 (use the up/down arrows and press space to toggle).
+
+For `Static IP` address' select `No` and enter
+    172.16.0.75/12
+
+Select the rest of the default prompts and let the install continue.  At the command prompt enter the following to set a password for Pihole's web-ui.
+
+    pihole -a -p <password>
+
+You can access the Web UI for Pihole by browsing to http://172.16.0.75/admin
+
+Edit your hosts file and add any static ip address you wish for Pihole to resolve.
+
+    nano /etc/hosts
+    
+And enter them in like:
+
+    172.16.0.6 MyComputer
+    172.16.0.9 Lights
+    172.16.0.6 lights.example.com
+
+Reboot your system and log back in.
+
+Flush your dns cachce.  Do so by issuing:
+    
+    pihole -g
+    
+Install PiVPN
+================================
+
+PiVPN is a front end interface to setup and manage OpenVPN.
+
+	curl -L https://install.pivpn.io | bash
+
+Follow the default prompts.  Eventually, the system will take a while to generate some security certificates.  This can take anywhere from 5-30 minutes.  Be patient.  Once it finishes, you will be prompted to use a Public IP or DNS entry.  Select DNS (use the up/down arrows and space to toggle) and enter the name for your DDNS entry.
+
+Follow the defaults until you get to the DNS provider.  If you installed `Pihole` earlier, select Custom and enter `172.16.0.75,8.8.4.4`, otherwise just select `Google` and follow the prompts.  Either use the prompt to reboot, or cycle the power to manually reboot.
+
+You will need some way of getting your OpenVPN certificates off of your system.  The easiest way to do this is to mail them from the command prompt.  If you don't already have a Gmail account, set one up.  You may wish to setup a new one just for mailing certificates.
+
+Install ssmtp
+
+	apt-get install ssmtp
+
+Install mpack
+
+	apt-get install mpack
+
+Create mail configuration file
+
+	nano /etc/ssmtp/ssmtp.conf
+
+Add these lines (changing `username` and `password` to their appropriate values)
+
+	root=username@gmail.com
+	mailhub=smtp.gmail.com:465
+	rewriteDomain=gmail.com
+	AuthUser=username
+	AuthPass=password
+	FromLineOverride=YES
+	UseTLS=YES
+
+Configure your gmail account to [allow less secure apps](https://support.google.com/accounts/answer/6010255?hl=en) to access your account.
+
+Now create a security certificate
+
+    pivpn add nopass
+
+When it asks for a name for your client certificate, give it one, e.g. AngelosSucks.
+
+Now issue the following command (replace the value with your email address and the name of your cert)
+
+    mpack -s subject /home/odroid/ovpns/AngelosSucks.ovpn mail@example.com
+
+Setup your Client to use OpenVPN
+==============================
+
+Now the process here is different depending on your device.  However, you can use the certificate you generated and run it on many different systems.  Windows, Android, iOS, etc.  If there is an OpenVPN client program available for it, you can use it.  I'm going to explain how to set up your client for iOS.
+
+On your mobile device, install OpenVPN from the app store.  Once you have this installed on your iOS device, go to your email on that device and open the email you sent to yourself and click on `AngelosSucks.ovpn`.  Use the "send to" feature (the rectangle with the arrow pointing up) and scroll over to "Copy to OpenVPN".  If you don't see this, scroll over to "more" and make sure OpenVPN is listed as an activity.  In OpenVPN, click the green + key to add this certificate.
+
+We are almost ready to use go.  But first, check to see what is the address of your WAN IP.  From a machine that is connected to your home network, check to see what is your [wan ip](https://www.google.com/#q=my+ip) address and jot this value down.  On your iOS device, make sure you **are not** connected to your home LAN.  The easiest way to do this is to turn off your Wifi on your phone.  Now check your [WAN IP address](https://www.google.com/#q=my+ip) again.  It should be different from that of the one when you are connected to your LAN.  Note: OpenVPN won't connect if you are on you are already on your LAN (it won't hurt anything if you try, so don't worry).  Open up `settings` and you should now see a new entry called `VPN`.  Click on the slider to connect.  Wait a few seconds, and you should see a message reading `VPN Connecting...` and it should go back to `VPN` indicating it is connected.  
+
+Are you connected? Now check your [WAN IP address](https://www.google.com/#q=my+ip).  It should be the same value as you got when you examined the value from inside your LAN.
+
+Now go open up your cable's mobile application and browse to MASN.  Congratulations!  You have now bypassed your cable providers out-of-home viewing restrictions. Enjoy streaming the Nationals anywhere you go.  Don't forget to give Greedy Petey the finger every time you use it.
