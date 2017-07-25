@@ -46,11 +46,6 @@ Pihole is only needed if you wish to use it for DNS resolution.  This allows you
 
 	curl -sSL https://install.pi-hole.net | bash
 
-Now change your router's DNS setting to point to the ip address of your odroid.  It may look something like this.  Note the second line, which points to Google's DNS server
-
-    172.168.0.75
-    8.8.4.4
-
 Follow the default prompts until you get to the part about setting the upstream provider.  Select `Custom` and enter the following:
     172.16.0.75,8.8.4.4
     
@@ -139,7 +134,10 @@ Now issue the following command (replace the value with your email address and t
 
 Setup your router
 =============================
-Configure port forwarding on your router to forward port 1194 (UDP) to the IP address of your odroid.  If you setup `Pihole` change your DNS settings to point one of the DNS entries to this IP as well.
+Configure port forwarding on your router to forward port 1194 (UDP) to the IP address of your odroid.  If you setup `Pihole` change your router's DNS settings to point to the ip address of your odroid.  It may look something like this.  Note the second line, which points to Google's DNS server
+
+    172.168.0.75
+    8.8.4.4
 
 Setup your Client to use OpenVPN
 ==============================
