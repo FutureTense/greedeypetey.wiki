@@ -51,7 +51,7 @@ Follow the default prompts until you get to the part about setting the upstream 
     
 Follow the default prompts until you get to `Select Protocols` and disable Ipv6 (use the up/down arrows and press space to toggle).
 
-For `Static IP` address' select `No` and enter
+For `Static IP` address select `No` and on the next screen enter:
     172.16.0.75/12
 
 Select the rest of the default prompts and let the install continue.  At the command prompt enter the following to set a password for Pihole's web-ui.
