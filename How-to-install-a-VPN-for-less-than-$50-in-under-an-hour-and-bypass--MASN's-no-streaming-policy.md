@@ -25,8 +25,11 @@ Also note, you need to substitute `172.16.0.65` in this guide with your odroid's
 Setting up a VPN
 ===================
 
-Before you get started, you need to make sure you have a DDNS address.  Most modern routers have such a feature built into them so you can use an easily remembered address, such as `mynetwork.freedns.com` to find the public WAN IP address of your router.  There are several free DDNS services out there.  Get an account on one your router supports and set your router up before continuing.
+Before you get started, you need to make sure you have a DDNS address.  Most modern routers have such a feature built into them so you can use an easily remembered address, such as `mynetwork.freedns.com` to find the public WAN IP address of your router.  There are several free DDNS services out there.  Get an account on one your router supports and set your router up before continuing.  Use PuTTY or some other SSH terminal program to login to your odroid.  The username/password is odroid/odroid.  After logging in, get yourself root access by typing
 
+    su
+
+The password is once again `odroid`.  You will need to take root access most times after logging in.
 Note: When using the `nano` text editor, use the <CTRL> keys to save and edit.  For example, you can press `<ctrl>-x` to quit the program and have the option of saving any changes you may have made. 
 
 First, update your OS
