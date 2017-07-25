@@ -54,7 +54,7 @@ Follow the default prompts until you get to `Select Protocols` and disable Ipv6 
 For `Static IP` address select `No` and on the next screen enter:
     172.16.0.75/12
 
-Select the rest of the default prompts and let the install continue.  At the command prompt enter the following to set a password for Pihole's web-ui.
+Select the rest of the default prompts and let the install continue.  When the Pihole UI finishes, and you are returned to the command prompt, enter the following to set a password for Pihole's web-ui.
 
     pihole -a -p <password>
 
