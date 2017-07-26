@@ -37,7 +37,7 @@ Note: When using the `nano` text editor, use the <CTRL> keys to save and edit.  
 
 And press "Y" to any confirmation prompts.  You also may be presented with an install UI.  Press <TAB> until OK is highlighted and press <ENTER>. This upgrade may take a while.
 
-Install curl
+Install curl.  This program is needed to help install other programs.
 
 	apt-get install curl
 
