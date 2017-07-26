@@ -50,7 +50,7 @@ Since your ISP probably gives you a dynamic IP address, you need to get a Dynami
 
 	apt-get install ddclient
 
-When the GUI comes up, scroll down to `other` and keep pressing <ENTER> until you get back to the command prompt.  Then open ip the ddclient config file by typing:
+When the GUI comes up, scroll down to `other` and keep pressing <ENTER> until you get back to the command prompt.  Then open the ddclient config file by typing:
 
 	nano /etc/ddclient.conf
 
