@@ -25,16 +25,21 @@ Also note, you need to substitute `172.16.0.65` in this guide with your odroid's
 Setting up a VPN
 ===================
 
-Before you get started, you need to make sure you have a DDNS address.  Most modern routers have such a feature built into them so you can use an easily remembered address, such as `mynetwork.freedns.com` to find the public WAN IP address of your router.  There are several free DDNS services out there.  Get an account on one your router supports and set your router up before continuing.  Use PuTTY or some other SSH terminal program to login to your odroid.  The username/password is odroid/odroid.  After logging in, get yourself root access by typing
+Before you get started, you need to make sure you have a DDNS address.  Most modern routers have such a feature built into them so you can use an easily remembered address, such as `mynetwork.freedns.com` to find the public WAN IP address of your router.  There are several free DDNS services out there.  Get an account on one your router supports and set your router up before continuing.  Use PuTTY or some other SSH terminal program to login to your odroid.  The username/password is odroid/odroid.  After logging in, get yourself root access by typing:
 
     su
 
-The password is once again `odroid`.  You will need to take root access most times after logging in.
-Note: When using the `nano` text editor, use the <CTRL> keys to save and edit.  For example, you can press `<ctrl>-x` to quit the program and have the option of saving any changes you may have made. 
+The password is once again `odroid`.  You will need to take root access each time after you log in.
+
+Note: When using the `nano` text editor, use the <CTRL> keys to save and edit.  For example, you can press `<ctrl>-x` to quit the program, whereupon you will be given the option of saving any changes you may have made. 
 
 First, update your OS
 
-	apt-get update
+	apt-get full-upgrade
+
+And press "Y" to any confirmation prompts.  You also may be presented with an install UI.  Press <TAB> until OK is highlighted and press <ENTER>. This upgrade may take a while.
+
+
 
 Install curl
 
@@ -42,7 +47,9 @@ Install curl
 
 Optional - Install Pihole
 ====================
-Pihole is only needed if you wish to use it for DNS resolution.  This allows you to give names to devices in your network and access them via this name over the VPN. If all you care about is using this to get a VPN running to trick your cable provider thinking you are "in home", you can skip this step.
+Pihole is only needed if you wish to use it for DNS resolution.  This allows you to give names to devices in your network and access them via this name over the VPN.  Pihole will also act as an ad-blocker.  In a later step you will point your router to use this VPN box as a DNS service.  Pihole will intercept any requests made to advertising sites, blocking the ads they want to show you.  You can disable this feature using the Pihole Web-UI if you want however it works nicely, so why don't you give it a shot?  You might be blocking MASN advertising and stopping Angelos from putting another nickle in his filthy pocket.
+
+If all you care about is getting a VPN running to trick your cable provider thinking you are "in home", you can skip this step.
 
 	curl -sSL https://install.pi-hole.net | bash
 
