@@ -78,8 +78,8 @@ and replace entire file with
 	run_daemon="true"
 	daemon_interval="300"
 
-At this point, it is a good idea to power cycle your device.  After 300 seconds, you should see that [your DDNS entry](https://www.dynu.com/en-US/ControlPanel/DDNS) now points to your WAN IP address.
-
+At this point, it is a good idea to power cycle your device.  You can also issue `shutdown -r -t 00` to reboot the odroid.  After 300 seconds, you should see that [your DDNS entry](https://www.dynu.com/en-US/ControlPanel/DDNS) now points to your WAN IP address.
+  
 #### Install Pihole (optional)
 
 Pihole is only needed if you wish to use it for DNS resolution.  This allows you to give names to devices in your network and access them via this name over the VPN.  Pihole will also act as an ad-blocker.  In a later step you will point your router to use this VPN box as a DNS service.  Pihole will intercept any requests made to advertising sites, blocking the ads they want to show you.  You can disable this feature using the Pihole Web-UI if you want however it works nicely, so why don't you give it a shot?  You might be blocking MASN advertising and stopping Angelos from putting another nickel in his filthy pocket.
