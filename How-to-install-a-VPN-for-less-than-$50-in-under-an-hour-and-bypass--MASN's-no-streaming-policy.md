@@ -22,10 +22,10 @@ In case you are wondering -- yes, this is perfectly legal.  You paid for your ca
 
 Also note, you need to substitute `172.16.0.65` in this guide with your odroid's IP address.
 
-Setting up a VPN
+Prepare your Odroid device
 ===================
 
-Before you get started, you need to make sure you have a DDNS address.  Most modern routers have such a feature built into them so you can use an easily remembered address, such as `mynetwork.freedns.com` to find the public WAN IP address of your router.  There are several free DDNS services out there.  Get an account on one your router supports and set your router up before continuing.  Use PuTTY or some other SSH terminal program to login to your odroid.  The username/password is odroid/odroid.  After logging in, get yourself root access by typing:
+Use PuTTY or some other SSH terminal program to login to your odroid.  The username/password is odroid/odroid.  After logging in, get yourself root access by typing:
 
     su
 
@@ -43,7 +43,13 @@ Install curl
 
 	apt-get install curl
 
-Optional - Install Pihole
+Install DDNS (optional)
+====================
+
+Since your ISP probably gives you a dynamic IP address, you need to get a Dynamic DNS (DDNS) address.  Most modern routers have such a feature built into them so you can use an address, such as `greedypetey.hopto.org` to find the public WAN IP address of your router.  There are several free DDNS services out there.  Get an account on one your router supports and set your router up before continuing.  A good one is [noip.com](https://www.noip.com/).  Sign up for a free account and enter the credentials into your router or follow the instructions in this section.
+
+
+Install Pihole (optional)
 ====================
 Pihole is only needed if you wish to use it for DNS resolution.  This allows you to give names to devices in your network and access them via this name over the VPN.  Pihole will also act as an ad-blocker.  In a later step you will point your router to use this VPN box as a DNS service.  Pihole will intercept any requests made to advertising sites, blocking the ads they want to show you.  You can disable this feature using the Pihole Web-UI if you want however it works nicely, so why don't you give it a shot?  You might be blocking MASN advertising and stopping Angelos from putting another nickle in his filthy pocket.
 
