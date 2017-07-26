@@ -46,13 +46,15 @@ Install curl
 Install DDNS (optional)
 ====================
 
-Since your ISP probably gives you a dynamic IP address, you need to get a Dynamic DNS (DDNS) address.  Most modern routers have such a feature built into them so you can use an address, such as `greedypetey.hopto.org` to find the public WAN IP address of your router.  There are several free DDNS services out there.  Get an account on one your router supports and set your router up before continuing.  A good one is [noip.com](https://www.noip.com/).  Sign up for a free account and enter the credentials into your router or to install the [no-ip client](https://www.noip.com/support/knowledgebase/installing-the-linux-dynamic-update-client-on-ubuntu/) enter the following:
+Since your ISP probably gives you a dynamic IP address, you need to get a Dynamic DNS (DDNS) address.  Most modern routers have such a feature built into them so you can use an address, such as `greedypetey.hopto.org` to find the public WAN IP address of your router.  There are several free DDNS services out there.  Get an account on one your router supports and set your router up before continuing.  A good one is [noip.com](https://www.noip.com/).  Sign up for a free account and enter the credentials into your router or to install the [no-ip client](https://www.noip.com/support/knowledgebase/installing-the-linux-dynamic-update-client-on-ubuntu/) enter each of the following lines:
 
 	cd /usr/local/src/
 	wget http://www.no-ip.com/client/linux/noip-duc-linux.tar.gz
 	tar xf noip-duc-linux.tar.gz
 	cd noip-2.1.9-1/
 	make install
+
+Then enter your email address and password you used when signing up for noip.com.  At this point it is a good idea to power cycle your device.
 
 Install Pihole (optional)
 ====================
@@ -99,7 +101,7 @@ PiVPN is a front end interface to setup and manage OpenVPN.
 
 	curl -L https://install.pivpn.io | bash
 
-Follow the default prompts.  Eventually, the system will take a while to generate some security certificates.  This can take anywhere from 5-30 minutes.  Be patient.  Once it finishes, you will be prompted to use a Public IP or DNS entry.  Select DNS (use the up/down arrows and space to toggle) and enter the name for your DDNS entry.
+Follow the default prompts.  Eventually, the system will take a while to generate some security certificates.  This can take anywhere from 5-30 minutes.  Be patient.  Once it finishes, you will be prompted to use a Public IP or DNS entry.  Select DNS (use the up/down arrows and space to toggle) and enter the name for your DDNS entry, e.g. `greedypetey.hopto.org'.
 
 Follow the defaults until you get to the DNS provider.  If you installed `Pihole` earlier, select Custom and enter `172.16.0.75,8.8.4.4`, otherwise just select `Google` and follow the prompts.  Either use the prompt to reboot, or cycle the power to manually reboot.
 
