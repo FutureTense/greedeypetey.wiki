@@ -79,7 +79,7 @@ and replace entire file with
 
 At this point, it is a good idea to power cycle your device.  After 300 seconds, you should see that [your DDNS entry](https://www.dynu.com/en-US/ControlPanel/DDNS) now points to your WAN IP address.
 
-# Install Pihole (optional)
+#### Install Pihole (optional)
 
 Pihole is only needed if you wish to use it for DNS resolution.  This allows you to give names to devices in your network and access them via this name over the VPN.  Pihole will also act as an ad-blocker.  In a later step you will point your router to use this VPN box as a DNS service.  Pihole will intercept any requests made to advertising sites, blocking the ads they want to show you.  You can disable this feature using the Pihole Web-UI if you want however it works nicely, so why don't you give it a shot?  You might be blocking MASN advertising and stopping Angelos from putting another nickel in his filthy pocket.
 
