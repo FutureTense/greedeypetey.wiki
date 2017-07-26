@@ -187,11 +187,16 @@ You are almost ready to use go.  First, check to see what is the address of your
 
 Note: OpenVPN won't make a connection with a device on the same network as the VPN box.  You can't join a network you are already on!
 
-Make sure your iPhone **is not** connected to your home LAN.  The easiest way to do this is to turn off Wifi on the phone.  Now check your [WAN IP address](https://www.google.com/#q=my+ip) on the phone.  It should be different than your home WAN IP.  Now open up `settings` and you should now see a new entry called `VPN`.  Click on the slider to connect.  Wait a few seconds, and you should see a message reading `VPN Connecting...` and it should go back to `VPN` indicating it is connected.  
 
-Are you connected? Now check your [WAN IP address](https://www.google.com/#q=my+ip).  It should be the same value as you got when you examined the value from inside your LAN.  Congratulations, you are now connected to your home network!
+Make sure your iPhone is connected to your home LAN, then open the TV app for your cable provider on the iPhone.  For Comcast, it's called `Xfinity Stream`.  Log in and browse channels and find MASN.  Unless there is a baseball game you will probably see ESPN News or a rodeo.  Yay.
 
-Now go open up your cable's mobile application and browse to MASN.  Congratulations!  You have now bypassed your cable providers out-of-home viewing restrictions. Enjoy streaming the Nationals anywhere you go.  Don't forget to give Greedy Petey the finger every time you use it.
+Now disconnect from your home network.  The easiest way to do this is to turn off Wifi on the phone.  Now check your [WAN IP address](https://www.google.com/#q=my+ip) on the phone.  It should be different than your home WAN IP.  Go back to the Xfinity Stream app and you will see that you can't watch MASN because you aren't on your home network.  Well let's fix that. Open `settings` and you should now see a new entry called `VPN`.  Click on the slider to connect.  Wait a few seconds, and you should see a message reading `VPN Connecting...` and it should go back to read `VPN` indicating it is connected.  
+
+Now check your [WAN IP address](https://www.google.com/#q=my+ip).  It should be the same value as you got when you examined the value from inside your LAN.  Congratulations, you are now connected to your home network via the VPN.
+
+Now go back to Xfinity Stream and browse to MASN.  It works!  Because the VPN connects you to your home network, you have just bypassed your cable providers out-of-home viewing restrictions. Enjoy streaming the Nationals anywhere you go. 
+
+Don't forget to give Greedy Petey the finger every time you use it.
 
 Support
 =================================
