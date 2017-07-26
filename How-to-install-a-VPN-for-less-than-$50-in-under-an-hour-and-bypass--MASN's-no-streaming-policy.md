@@ -2,7 +2,7 @@
 
 Every MLB team allows for you to stream their games from mobile devices except two.  Guess which ones?  Hint:  The network is owned and controlled by that Castro loving asshole named Angelos.  The rest of MLB teams allows you to stream games if you can prove you subscribe to cable in their respective broadcast system.  This is done by logging into their streaming program with your cable account.  You might be already saying, _Hey, I can view MASN from my cable company's app, why am I reading this?_  Even if your cable provider has a mobile streaming application, they block access to certain channels unless your device is on the same network as your cable box.  Unless you never leave your house, God-fearing Nationals fans are shit-out-of-luck.  
 
-_Except_ if you have a VPN, which allows you to connect to your home network -- as if you have never left home.  Note this does not work for Oriole's games because they suck and we hate them.
+_Except_ if you have a VPN, which allows you to connect to your home network -- as if you have never left home.  Note this does not work for Oriole's games because they suck and we hate them. 
 
 Fortunately, there is a work around.  Setup a VPN.  This requires moderate computer skills and should take about an hour to setup, not counting the time waiting to generate security certificates.  You need a desktop computer (I'm writing this assuming you use windows, but any OS works, you just need to find the utilities for that OS) a bit of patience and a cheap single-board-computer.  Your bandwidth speed on your ISP needs to be at least 5MB for upload speeds.  Most broadband ISPs have this.  Note, some of you may have a Rasberry Pi lying around and might be tempted to use this.  **STOP**.  Raspberry Pi units have their Ethernet go through the on board USB, so I don't recommend them as they will be too slow to stream well.  Instead, I suggest using an odroid.  You can purchase one from [here](http://www.hardkernel.com/main/shop/good_list.php?lang=en) (you may need to scroll down to see the C1 option).  You will need:
 
@@ -77,11 +77,11 @@ and replace entire file with
 	run_daemon="true"
 	daemon_interval="300"
 
-At this point it is a good idea to power cycle your device.  After 300 seconds, you should see that [your DDNS entry](https://www.dynu.com/en-US/ControlPanel/DDNS) now points to your WAN IP address.
+At this point, it is a good idea to power cycle your device.  After 300 seconds, you should see that [your DDNS entry](https://www.dynu.com/en-US/ControlPanel/DDNS) now points to your WAN IP address.
 
 # Install Pihole (optional)
 
-Pihole is only needed if you wish to use it for DNS resolution.  This allows you to give names to devices in your network and access them via this name over the VPN.  Pihole will also act as an ad-blocker.  In a later step you will point your router to use this VPN box as a DNS service.  Pihole will intercept any requests made to advertising sites, blocking the ads they want to show you.  You can disable this feature using the Pihole Web-UI if you want however it works nicely, so why don't you give it a shot?  You might be blocking MASN advertising and stopping Angelos from putting another nickle in his filthy pocket.
+Pihole is only needed if you wish to use it for DNS resolution.  This allows you to give names to devices in your network and access them via this name over the VPN.  Pihole will also act as an ad-blocker.  In a later step you will point your router to use this VPN box as a DNS service.  Pihole will intercept any requests made to advertising sites, blocking the ads they want to show you.  You can disable this feature using the Pihole Web-UI if you want however it works nicely, so why don't you give it a shot?  You might be blocking MASN advertising and stopping Angelos from putting another nickel in his filthy pocket.
 
 If all you care about is getting a VPN running to trick your cable provider thinking you are "in home", you can skip this step.
 
@@ -101,7 +101,7 @@ Select the rest of the default prompts and let the install continue.  When the P
 
 You can access the Web UI for Pihole by browsing to http://172.16.0.75/admin
 
-Edit your hosts file and add any static ip address you wish for Pihole to resolve.
+Edit your `hosts` file and add any static ip address you wish for Pihole to resolve.
 
     nano /etc/hosts
     
@@ -110,6 +110,7 @@ And enter them in like:
     172.16.0.6 MyComputer
     172.16.0.9 Lights
     172.16.0.6 lights.example.com
+    172.16.0.75 VPNBox
 
 Reboot your system and log back in.
 
@@ -119,7 +120,7 @@ Flush your dns cachce.  Do so by issuing:
     
 # Install PiVPN
 
-PiVPN is a front end interface to setup and manage OpenVPN.
+PiVPN is a front end interface to setup and manages OpenVPN.
 
 	curl -L https://install.pivpn.io | bash
 
@@ -129,7 +130,7 @@ Follow the defaults until you get to the DNS provider.  If you installed `Pihole
 
 You will need some way of getting your OpenVPN certificates off of your system.  The easiest way to do this is to mail them from the command prompt.  If you don't already have a Gmail account, set one up.  You may wish to setup a new one just for mailing certificates.
 
-# Mail yourself a copy of your certificate
+# Mail a copy of your certificate to yourself
 
 You need a way to get your client certificates off your VPN device.  You could setup a FTP or other type of server, but why go through the hassle?  Just email them to yourself.
 
@@ -155,7 +156,7 @@ Add these lines (changing `username` and `password` to their appropriate values)
 	FromLineOverride=YES
 	UseTLS=YES
 
-Configure your gmail account to [allow less secure apps](https://support.google.com/accounts/answer/6010255?hl=en) to access your account.
+Configure your Gmail account to [allow less secure apps](https://support.google.com/accounts/answer/6010255?hl=en) to access your account.
 
 Creating a VPN Client certificate.
 
