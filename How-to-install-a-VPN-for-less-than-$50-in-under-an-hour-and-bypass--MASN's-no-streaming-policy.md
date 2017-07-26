@@ -1,5 +1,4 @@
-Greedy Petey
-=================================
+# Greedy Petey
 
 Every MLB team allows for you to stream their games from mobile devices except two.  Guess which ones?  Hint:  The network is owned and controlled by that Castro loving asshole named Angelos.  The rest of MLB teams allows you to stream games if you can prove you subscribe to cable in their respective broadcast system.  This is done by logging into their streaming program with your cable account.  You might be already saying, _Hey, I can view MASN from my cable company's app, why am I reading this?_  Even if your cable provider has a mobile streaming application, they block access to certain channels unless your device is on the same network as your cable box.  Unless you never leave your house, God-fearing Nationals fans are shit-out-of-luck.  
 
@@ -22,8 +21,7 @@ In case you are wondering -- yes, this is perfectly legal.  You paid for your ca
 
 Also note, you need to substitute `172.16.0.65` in this guide with your odroid's IP address.
 
-Prepare your Odroid device
-===================
+### Prepare your Odroid device
 
 Use PuTTY or some other SSH terminal program to login to your odroid.  The username/password is odroid/odroid.  After logging in, get yourself root access by typing:
 
@@ -33,7 +31,7 @@ The password is once again `odroid`.  You will need to take root access each tim
 
 Note: When using the `nano` text editor, use the <CTRL> keys to save and edit.  For example, you can press `<ctrl>-x` to quit the program, whereupon you will be given the option of saving any changes you may have made. 
 
-First, update your OS
+## First, update your OS
 
 	apt-get full-upgrade
 
@@ -43,8 +41,7 @@ Install curl
 
 	apt-get install curl
 
-Install a DDNS client (optional)
-====================
+# Install a DDNS client (optional)
 
 Since your ISP probably gives you a dynamic IP address, you need to get a Dynamic DNS (DDNS) address.  Most modern routers have such a feature built into them so you can use an address, such as `greedypetey.hopto.org` to find the public WAN IP address of your router.  There are several free DDNS services out there.  A good one is [dynu.com](https://dynu.com/).  Sign up for a free account and create a DDNS entry by going [here](https://www.dynu.com/en-US/ControlPanel/DDNS). Either enter the credentials into your router or install a DDNS client updater by typing:
 
@@ -82,8 +79,8 @@ and replace entire file with
 
 At this point it is a good idea to power cycle your device.  After 300 seconds, you should see that your DDNS entry now points to your WAN IP address.
 
-Install Pihole (optional)
-====================
+# Install Pihole (optional)
+
 Pihole is only needed if you wish to use it for DNS resolution.  This allows you to give names to devices in your network and access them via this name over the VPN.  Pihole will also act as an ad-blocker.  In a later step you will point your router to use this VPN box as a DNS service.  Pihole will intercept any requests made to advertising sites, blocking the ads they want to show you.  You can disable this feature using the Pihole Web-UI if you want however it works nicely, so why don't you give it a shot?  You might be blocking MASN advertising and stopping Angelos from putting another nickle in his filthy pocket.
 
 If all you care about is getting a VPN running to trick your cable provider thinking you are "in home", you can skip this step.
@@ -120,8 +117,7 @@ Flush your dns cachce.  Do so by issuing:
     
     pihole -g
     
-Install PiVPN
-================================
+# Install PiVPN
 
 PiVPN is a front end interface to setup and manage OpenVPN.
 
@@ -133,8 +129,7 @@ Follow the defaults until you get to the DNS provider.  If you installed `Pihole
 
 You will need some way of getting your OpenVPN certificates off of your system.  The easiest way to do this is to mail them from the command prompt.  If you don't already have a Gmail account, set one up.  You may wish to setup a new one just for mailing certificates.
 
-Getting certificates off your VPN box
-==========================
+# Mail yourself a copy of your certificate
 
 You need a way to get your client certificates off your VPN device.  You could setup a FTP or other type of server, but why go through the hassle?  Just email them to yourself.
 
@@ -176,23 +171,25 @@ Now issue the following command (replace the value with your email address and t
 
     mpack -s subject /home/odroid/ovpns/AngelosSucks.ovpn mail@example.com
 
-Setup your router
-=============================
+# Configure your router
 Configure port forwarding on your router to forward port 1194 (UDP) to the IP address of your odroid.  If you setup `Pihole` change your router's DNS settings to point to the ip address of your odroid.  It may look something like this.  Note the second line, which points to Google's DNS server
 
     172.168.0.75
     8.8.4.4
 
-Setup your Client to use OpenVPN
-==============================
+# Setup your Client to use OpenVPN
 
-Now the process here is different depending on your device.  However, you can use the certificate you generated and run it on many different systems.  Windows, Android, iOS, etc.  If there is an OpenVPN client program available for it, you can use it.  I'm going to explain how to set up your client for iOS.
+The process for installing an OpenVPN certificate varies upon the device.  You can use it on many different systems:  Windows, Android, iOS, Mac, etc.  If there is an OpenVPN client program available for your device, you can use your certificate to connect to the VPN.  Below are instructions for setting up OpenVPN on an iPhone which runs iOS.
 
-On your mobile device, install OpenVPN from the app store.  Once you have this installed on your iOS device, go to your email on that device and open the email you sent to yourself and click on `AngelosSucks.ovpn`.  Use the "send to" feature (the rectangle with the arrow pointing up) and scroll over to "Copy to OpenVPN".  If you don't see this, scroll over to "more" and make sure OpenVPN is listed as an activity.  In OpenVPN, click the green + key to add this certificate.
+On your iPhone, install OpenVPN from the app store.  Go to your email and find the certificate you emailed from the odroid box.  Click on `AngelosSucks.ovpn`.  Use the "send to" feature (the rectangle with the arrow pointing up) and scroll over to "Copy to OpenVPN".  If you don't see "Copy to OpenVPN", scroll over to "more" and make sure OpenVPN is listed as an activity.  If it isn't, click the slider to add it to your activities.  Once you press "Copy To OpenVPN" you press the green `+` key to add this certificate to your iPad.
 
-We are almost ready to use go.  But first, check to see what is the address of your WAN IP.  From a machine that is connected to your home network, check to see what is your [wan ip](https://www.google.com/#q=my+ip) address and jot this value down.  On your iOS device, make sure you **are not** connected to your home LAN.  The easiest way to do this is to turn off your Wifi on your phone.  Now check your [WAN IP address](https://www.google.com/#q=my+ip) again.  It should be different from that of the one when you are connected to your LAN.  Note: OpenVPN won't connect if you are on you are already on your LAN (it won't hurt anything if you try, so don't worry).  Open up `settings` and you should now see a new entry called `VPN`.  Click on the slider to connect.  Wait a few seconds, and you should see a message reading `VPN Connecting...` and it should go back to `VPN` indicating it is connected.  
+You are almost ready to use go.  First, check to see what is the address of your WAN IP.  From a computer that is connected to your home network, check to see what is your [wan ip](https://www.google.com/#q=my+ip) address and jot this value down.  You should also verify that your DDNS address is updated and matches this WAN IP.  If you are using dynu.com browse to [their control panel](https://www.dynu.com/en-US/ControlPanel/DDNS) to see what your DDNS address is pointing too.    
 
-Are you connected? Now check your [WAN IP address](https://www.google.com/#q=my+ip).  It should be the same value as you got when you examined the value from inside your LAN.
+Note: OpenVPN won't make a connection with a device on the same network as the VPN box.  You can't join a network you are already on!
+
+Make sure your iPhone **is not** connected to your home LAN.  The easiest way to do this is to turn off Wifi on the phone.  Now check your [WAN IP address](https://www.google.com/#q=my+ip) on the phone.  It should be different than your home WAN IP.  Now open up `settings` and you should now see a new entry called `VPN`.  Click on the slider to connect.  Wait a few seconds, and you should see a message reading `VPN Connecting...` and it should go back to `VPN` indicating it is connected.  
+
+Are you connected? Now check your [WAN IP address](https://www.google.com/#q=my+ip).  It should be the same value as you got when you examined the value from inside your LAN.  Congratulations, you are now connected to your home network!
 
 Now go open up your cable's mobile application and browse to MASN.  Congratulations!  You have now bypassed your cable providers out-of-home viewing restrictions. Enjoy streaming the Nationals anywhere you go.  Don't forget to give Greedy Petey the finger every time you use it.
 
