@@ -13,13 +13,14 @@ Fortunately, there is a work around.  Setup a VPN.  This requires moderate compu
 
 When you get your odroid unit, the first thing you should do is take a backup image of your SD card.  I suggest [USB Image Tool](http://www.alexpage.de/usb-image-tool/) which will both create and restore an `img` file to your microSD/EEMC.
 
-You will also need a program to "remote" into your odroid unit.  [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) works well.  I also recommend using your router's **reserved ip** feature (it may be called something else) which uses the odroid's MAC address to identify it and always assign the same ip address to your odroid.  That way you know the ip address of your odroid never changes.
+You will also need a program to "remote" into your odroid unit.  [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) works well.  I also recommend using your router's **reserved IP** feature (it may be called something else) which uses the odroid's MAC address to identify it and always assign the same IP address to your odroid.  That way you know the IP address of your odroid never changes.  Please read this [lifehacker](http://lifehacker.com/5822605/how-to-set-up-dhcp-reservations-so-you-never-have-to-check-an-ip-address-again) article for more information.  For the purpose of this guide, I'm going to assume you use MAC address filtering and the IP address of your router is `172.16.0.1` and the assigned IP address to your odroid is `172.16.0.75`, so please change these values to match the IP addresses of your router and odroid where necessary.
+
 
 **N.B.** Before you to ahead and buy anything, make sure your cable company has an app that lets you watch live programming.  I tested this VPN setup with Comcast's *Xfinity Stream* app.
 
 In case you are wondering -- yes, this is perfectly legal.  You paid for your cable subscription, you have a right to view the content *anywhere* you wish.  What is illegal is to watch [MLB Streams](https://www.reddit.com/r/MLBStreams/), so don't watch them (cough cough).
 
-Also note, you need to substitute `172.16.0.65` in this guide with your odroid's IP address.
+
 
 ### Prepare your Odroid device
 
@@ -103,7 +104,7 @@ Select the rest of the default prompts and let the install continue.  When the P
 
 You can access the Web UI for Pihole by browsing to http://172.16.0.75/admin
 
-Edit your `hosts` file and add any static ip address you wish for Pihole to resolve.
+Edit your `hosts` file and add any static IP address you wish for Pihole to resolve.
 
     nano /etc/hosts
     
@@ -175,7 +176,7 @@ Now issue the following command (replace the value with your email address and t
     mpack -s subject /home/odroid/ovpns/AngelosSucks.ovpn mail@example.com
 
 # Configure your router
-Configure port forwarding on your router to forward port 1194 (UDP) to the IP address of your odroid.  If you setup `Pihole` change your router's DNS settings to point to the ip address of your odroid.  It may look something like this.  Note the second line, which points to Google's DNS server
+Configure port forwarding on your router to forward port 1194 (UDP) to the IP address of your odroid.  If you setup `Pihole` change your router's DNS settings to point to the IP address of your odroid.  It may look something like this.  Note the second line, which points to Google's DNS server
 
     172.168.0.75
     8.8.4.4
@@ -186,7 +187,7 @@ The process for installing an OpenVPN certificate varies upon the device.  You c
 
 On your iPhone, install OpenVPN from the app store.  Go to your email and find the certificate you emailed from the odroid box.  Click on `AngelosSucks.ovpn`.  Use the "send to" feature (the rectangle with the arrow pointing up) and scroll over to "Copy to OpenVPN".  If you don't see "Copy to OpenVPN", scroll over to "more" and make sure OpenVPN is listed as an activity.  If it isn't, click the slider to add it to your activities.  Once you press "Copy To OpenVPN" you press the green `+` key to add this certificate to your iPad.
 
-You are almost ready to use go.  First, check to see what is the address of your WAN IP.  From a computer that is connected to your home network, check to see what is your [wan ip](https://www.google.com/#q=my+ip) address and jot this value down.  You should also verify that your DDNS address is updated and matches this WAN IP.  If you are using dynu.com browse to [their control panel](https://www.dynu.com/en-US/ControlPanel/DDNS) to see what your DDNS address is pointing too.    
+You are almost ready to use go.  First, check to see what is the address of your WAN IP.  From a computer that is connected to your home network, check to see what is your [WAN IP](https://www.google.com/#q=my+ip) address and jot this value down.  You should also verify that your DDNS address is updated and matches this WAN IP.  If you are using dynu.com browse to [their control panel](https://www.dynu.com/en-US/ControlPanel/DDNS) to see what your DDNS address is pointing too.    
 
 Note: OpenVPN won't make a connection with a device on the same network as the VPN box.  You can't join a network you are already on!
 
@@ -201,6 +202,6 @@ Now go back to Xfinity Stream and browse to MASN.  It works!  Because the VPN co
 
 Don't forget to give Greedy Petey the finger every time you use it.
 
-Support
-=================================
+####Support
+
 If you have a problem, you can open an issue [here](https://github.com/FutureTense/greedeypetey/issues).  I might even read it.
