@@ -46,7 +46,7 @@ Install curl
 Install a DDNS client (optional)
 ====================
 
-Since your ISP probably gives you a dynamic IP address, you need to get a Dynamic DNS (DDNS) address.  Most modern routers have such a feature built into them so you can use an address, such as `greedypetey.hopto.org` to find the public WAN IP address of your router.  There are several free DDNS services out there.  Get an account on one your router supports and set your router up before continuing.  A good one is [dynu.com](https://dynu.com/).  Sign up for a free account and create a DDNS entry by going [here](https://www.dynu.com/en-US/ControlPanel/DDNS). Either enter the credentials into your router or to install the ddclient updater by typing:
+Since your ISP probably gives you a dynamic IP address, you need to get a Dynamic DNS (DDNS) address.  Most modern routers have such a feature built into them so you can use an address, such as `greedypetey.hopto.org` to find the public WAN IP address of your router.  There are several free DDNS services out there.  A good one is [dynu.com](https://dynu.com/).  Sign up for a free account and create a DDNS entry by going [here](https://www.dynu.com/en-US/ControlPanel/DDNS). Either enter the credentials into your router or to install the ddclient updater by typing:
 
 	apt-get install ddclient
 
