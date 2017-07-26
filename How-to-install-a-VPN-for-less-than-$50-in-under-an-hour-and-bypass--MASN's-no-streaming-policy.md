@@ -78,7 +78,7 @@ and replace entire file with
 	run_daemon="true"
 	daemon_interval="300"
 
-At this point, it is a good idea to power cycle your device.  You can also issue `shutdown -r -t 00` to reboot the odroid.  After 300 seconds, you should see that [your DDNS entry](https://www.dynu.com/en-US/ControlPanel/DDNS) now points to your WAN IP address.
+At this point, it is a good idea to power cycle your device.  You can also issue `shutdown -r -t 00` to reboot the odroid.  After 300 seconds, you should see that [your DDNS entry](https://www.dynu.com/en-US/ControlPanel/DDNS) now points to your WAN IP address.  ddclient looks at your cache to determine if it needs to update the DDNS address.  So it won't update your external address unless it sees a change to your WAN address in the cache.  If you want to manually update, use `ddclient -force`.
   
 #### Install Pihole (optional)
 
