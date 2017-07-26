@@ -41,7 +41,7 @@ Install curl.  This program is needed to help install other programs.
 
 	apt-get install curl
 
-# Install a DDNS client (optional)
+#### Install a DDNS client (optional)
 
 Since your ISP probably gives you a dynamic IP address, you need to get a Dynamic DNS (DDNS) address.  Most modern routers have such a feature built into them so you can use an address, such as `greedypetey.hopto.org` to find the public WAN IP address of your router.  There are several free DDNS services out there.  A good one is [dynu.com](https://dynu.com/).  Sign up for a free account and create a DDNS entry by going [here](https://www.dynu.com/en-US/ControlPanel/DDNS). Either enter the credentials into your router or install a DDNS client updater by typing:
 
@@ -77,7 +77,7 @@ and replace entire file with
 	run_daemon="true"
 	daemon_interval="300"
 
-At this point it is a good idea to power cycle your device.  After 300 seconds, you should see that your DDNS entry now points to your WAN IP address.
+At this point it is a good idea to power cycle your device.  After 300 seconds, you should see that [your DDNS entry](https://www.dynu.com/en-US/ControlPanel/DDNS) now points to your WAN IP address.
 
 # Install Pihole (optional)
 
