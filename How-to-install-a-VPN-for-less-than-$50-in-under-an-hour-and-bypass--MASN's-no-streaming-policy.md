@@ -39,8 +39,6 @@ First, update your OS
 
 And press "Y" to any confirmation prompts.  You also may be presented with an install UI.  Press <TAB> until OK is highlighted and press <ENTER>. This upgrade may take a while.
 
-
-
 Install curl
 
 	apt-get install curl
