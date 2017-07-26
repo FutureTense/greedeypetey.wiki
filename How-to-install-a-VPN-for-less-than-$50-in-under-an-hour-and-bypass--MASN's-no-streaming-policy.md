@@ -72,7 +72,7 @@ And enter the following information (replacing the values with your credentials)
 
 Now edit the client configuration file so it updates every 300 seconds (you can change this to whatever you want, but don't make it smaller than 5 minutes or your account might get suspended).
 
-        nano /etc/default/ddclient
+    nano /etc/default/ddclient
 
 and replace entire file with
 
