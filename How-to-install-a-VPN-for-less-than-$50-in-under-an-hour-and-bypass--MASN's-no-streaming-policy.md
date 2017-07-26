@@ -88,9 +88,9 @@ If all you care about is getting a VPN running to trick your cable provider thin
 
 	curl -sSL https://install.pi-hole.net | bash
 
-Follow the default prompts until you get to the part about setting the upstream provider.  Select `Custom` and enter the following:
+Follow the default prompts until you get to the part about setting the `Upstream DNS Provider`.  Select `Custom` and enter the following:
 
-    172.16.0.75,8.8.4.4
+    172.16.0.75, 8.8.4.4
     
 Follow the default prompts until you get to `Select Protocols` and disable Ipv6 (use the up/down arrows and press space to toggle).
 
