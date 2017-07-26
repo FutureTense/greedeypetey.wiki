@@ -32,13 +32,7 @@ The password is once again `odroid`.  You will need to take root access each tim
 
 Note: When using the `nano` text editor, use the <CTRL> keys to save and edit.  For example, you can press `<ctrl>-x` to quit the program, whereupon you will be given the option of saving any changes you may have made. 
 
-## First, update your OS
-
-	apt-get full-upgrade
-
-And press "Y" to any confirmation prompts.  You also may be presented with an install UI.  Press <TAB> until OK is highlighted and press <ENTER>. This upgrade may take a while.
-
-Install curl.  This program is needed to help install other programs.
+First install curl.  This program is needed to help install other programs.
 
 	apt-get install curl
 
@@ -201,6 +195,12 @@ Now check your [WAN IP address](https://www.google.com/#q=my+ip).  It should be 
 Now go back to Xfinity Stream and browse to MASN.  It works!  Because the VPN connects you to your home network, you have just bypassed your cable providers out-of-home viewing restrictions. Enjoy streaming the Nationals anywhere you go. 
 
 Don't forget to give Greedy Petey the finger every time you use it.
+
+## Finally, update your OS (optional, but a good idea)
+
+	apt-get full-upgrade
+
+And press "Y" to any confirmation prompts.  You also may be presented with an install UI.  Press <TAB> until OK is highlighted and press <ENTER>. This upgrade may take a while.
 
 ####Support
 
