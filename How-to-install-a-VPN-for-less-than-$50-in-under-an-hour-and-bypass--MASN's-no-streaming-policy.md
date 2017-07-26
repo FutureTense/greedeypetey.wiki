@@ -43,16 +43,25 @@ Install curl
 
 	apt-get install curl
 
-Install DDNS (optional)
+Install a DDNS client (optional)
 ====================
 
 Since your ISP probably gives you a dynamic IP address, you need to get a Dynamic DNS (DDNS) address.  Most modern routers have such a feature built into them so you can use an address, such as `greedypetey.hopto.org` to find the public WAN IP address of your router.  There are several free DDNS services out there.  Get an account on one your router supports and set your router up before continuing.  A good one is [noip.com](https://www.noip.com/).  Sign up for a free account and enter the credentials into your router or to install the [no-ip client](https://www.noip.com/support/knowledgebase/installing-the-linux-dynamic-update-client-on-ubuntu/) enter each of the following lines:
 
-	cd /usr/local/src/
-	wget http://www.no-ip.com/client/linux/noip-duc-linux.tar.gz
-	tar xf noip-duc-linux.tar.gz
-	cd noip-2.1.9-1/
-	make install
+	apt-get install ddclient
+
+When the GUI comes up, scroll down to Other...
+
+	nano /etc/ddclient.conf
+
+And enter the following information (replacing it with your credentials)
+
+	protocol=dyndns2
+	use=web, web=checkip.dyndns.com/, web-skip='IP Address'
+	server=dynupdate.no-ip.com
+	login=yourusername
+	password=yourpassword
+	yourhostname.no-ip.org
 
 Then enter your email address and password you used when signing up for noip.com.  At this point it is a good idea to power cycle your device.
 
