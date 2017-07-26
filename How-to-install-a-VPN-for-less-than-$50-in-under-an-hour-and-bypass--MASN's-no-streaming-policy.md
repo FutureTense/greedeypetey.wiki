@@ -46,24 +46,41 @@ Install curl
 Install a DDNS client (optional)
 ====================
 
-Since your ISP probably gives you a dynamic IP address, you need to get a Dynamic DNS (DDNS) address.  Most modern routers have such a feature built into them so you can use an address, such as `greedypetey.hopto.org` to find the public WAN IP address of your router.  There are several free DDNS services out there.  Get an account on one your router supports and set your router up before continuing.  A good one is [noip.com](https://www.noip.com/).  Sign up for a free account and enter the credentials into your router or to install the [no-ip client](https://www.noip.com/support/knowledgebase/installing-the-linux-dynamic-update-client-on-ubuntu/) enter each of the following lines:
+Since your ISP probably gives you a dynamic IP address, you need to get a Dynamic DNS (DDNS) address.  Most modern routers have such a feature built into them so you can use an address, such as `greedypetey.hopto.org` to find the public WAN IP address of your router.  There are several free DDNS services out there.  Get an account on one your router supports and set your router up before continuing.  A good one is [dynu.com](https://dynu.com/).  Sign up for a free account and create a DDNS entry by going [here](https://www.dynu.com/en-US/ControlPanel/DDNS). Either enter the credentials into your router or to install the ddclient updater by typing:
 
 	apt-get install ddclient
 
-When the GUI comes up, scroll down to Other...
+When the GUI comes up, scroll down to other and keep pressing <ENTER> until you get back to the command prompt.  Then open ip the ddclient config file by typing:
 
 	nano /etc/ddclient.conf
 
-And enter the following information (replacing it with your credentials)
+And enter the following information (replacing the values with your credentials)
 
-	protocol=dyndns2
-	use=web, web=checkip.dyndns.com/, web-skip='IP Address'
-	server=dynupdate.no-ip.com
-	login=yourusername
-	password=yourpassword
-	yourhostname.no-ip.org
+	# ddclient configuration for Dynu
+	# /etc/ddclient.conf
+	daemon=60                                                # Check every 60 seconds.
+	syslog=yes                                               # Log update msgs to syslog.
+	mail=root                                                # Mail all msgs to root.
+	mail-failure=root                                        # Mail failed update msgs to root.
+	pid=/var/run/ddclient.pid                                # Record PID in file.                                      
+	use=web, web=checkip.dynu.com/, web-skip='IP Address'    # Get ip from server.
+	server=api.dynu.com                                      # IP update server.
+	protocol=dyndns2                        
+	login=<username>                                         # Your username.
+	password=<password>                                      # Password or MD5 of password.
+	<yourddnsname.myddns.rocks>                              # List one or more hostnames one on each line.
 
-Then enter your email address and password you used when signing up for noip.com.  At this point it is a good idea to power cycle your device.
+Now edit the client configuration file so it updates every 300 seconds (you can change this to whatever you want, but don't make it smaller than 5 minutes or your account might get suspended).
+
+        nano /etc/default/ddclient
+
+and replace entire file with
+
+	run_ipup="false"
+	run_daemon="true"
+	daemon_interval="300"
+
+At this point it is a good idea to power cycle your device.  After 300 seconds, you should see that your DDNS entry now points to your WAN IP address.
 
 Install Pihole (optional)
 ====================
