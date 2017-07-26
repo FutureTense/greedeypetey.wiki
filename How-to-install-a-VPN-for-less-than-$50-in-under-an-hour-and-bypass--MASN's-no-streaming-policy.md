@@ -46,8 +46,13 @@ Install curl
 Install DDNS (optional)
 ====================
 
-Since your ISP probably gives you a dynamic IP address, you need to get a Dynamic DNS (DDNS) address.  Most modern routers have such a feature built into them so you can use an address, such as `greedypetey.hopto.org` to find the public WAN IP address of your router.  There are several free DDNS services out there.  Get an account on one your router supports and set your router up before continuing.  A good one is [noip.com](https://www.noip.com/).  Sign up for a free account and enter the credentials into your router or follow the instructions in this section.
+Since your ISP probably gives you a dynamic IP address, you need to get a Dynamic DNS (DDNS) address.  Most modern routers have such a feature built into them so you can use an address, such as `greedypetey.hopto.org` to find the public WAN IP address of your router.  There are several free DDNS services out there.  Get an account on one your router supports and set your router up before continuing.  A good one is [noip.com](https://www.noip.com/).  Sign up for a free account and enter the credentials into your router or to install the [no-ip client](https://www.noip.com/support/knowledgebase/installing-the-linux-dynamic-update-client-on-ubuntu/) enter the following:
 
+	cd /usr/local/src/
+	wget http://www.no-ip.com/client/linux/noip-duc-linux.tar.gz
+	tar xf noip-duc-linux.tar.gz
+	cd noip-2.1.9-1/
+	make install
 
 Install Pihole (optional)
 ====================
