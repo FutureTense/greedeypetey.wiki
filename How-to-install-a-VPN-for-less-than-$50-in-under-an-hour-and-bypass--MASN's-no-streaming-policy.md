@@ -198,6 +198,6 @@ Don't forget to give Greedy Petey the finger every time you use it.
 
 And press "Y" to any confirmation prompts.  You also may be presented with an install UI.  Press <TAB> until OK is highlighted and press <ENTER>. This upgrade may take a while.
 
-####Support
+#### Support
 
 If you have a problem, you can open an issue [here](https://github.com/FutureTense/greedeypetey/issues).  I might even read it.
