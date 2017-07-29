@@ -195,6 +195,7 @@ Don't forget to give Greedy Petey the finger every time you use it.
 ## Finally, update your OS (optional, but a good idea)
 
 	apt-get full-upgrade
+        sudo apt-get update && time sudo apt-get dist-upgrade
 
 And press "Y" to any confirmation prompts.  You also may be presented with an install UI.  Press <TAB> until OK is highlighted and press <ENTER>. This upgrade may take a while.
 
