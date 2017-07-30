@@ -21,8 +21,7 @@ You will also need a program to "remote" into your odroid unit.  [PuTTY](https:/
 In case you are wondering -- yes, this is perfectly legal.  You paid for your cable subscription, you have a right to view the content *anywhere* you wish.  What is illegal is to watch [MLB Streams](https://www.reddit.com/r/MLBStreams/), so don't watch them (cough cough).
 
 
-
-### Prepare your Odroid device
+#### Prepare your Odroid device
 
 Use PuTTY or some other SSH terminal program to login to your odroid.  The username/password is odroid/odroid.  After logging in, get yourself root access by typing:
 
@@ -111,6 +110,10 @@ Flush your dns cachce.  Do so by issuing:
     
     pihole -g
     
+Now visit the WebUI by browsing to http://172.16.0.75/admin and press `Login` on the menu.  Press `Settings` And scroll down To the bottom of the screen and click `+` next to `Advanced DNS Settings`.  Make sure `never forward non-FQDNs`, `never forward reverse lookups for private IP ranges`, and `Use DNSSEC` are all unchecked.  Also make sure the radio-box item `Listen on all interfaces, but allow only queries from devices that are at most one hop away (local devices)` is selected.  Press `Save` and back go back to the terminal and flush your cache and reboot:
+
+    sudo pihole -g && sudo shutdown -r -t 00
+
 # Install PiVPN
 
 PiVPN is a front end interface to setup and manages OpenVPN.
