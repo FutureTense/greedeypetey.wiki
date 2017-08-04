@@ -120,7 +120,7 @@ PiVPN is a front end interface to setup and manages OpenVPN.
 
 	curl -L https://install.pivpn.io | bash
 
-Follow the default prompts.  Eventually, the system will take a while to generate some security certificates.  This can take anywhere from 5-30 minutes.  Be patient.  Once it finishes, you will be prompted to use a Public IP or DNS entry.  Select DNS (use the up/down arrows and space to toggle) and enter the name for your DDNS entry, e.g. `greedypetey.hopto.org'.
+Follow the default prompts.  The system will take a while to generate some security certificates.  This can take anywhere from 5-30 minutes.  Be patient.  Once it finishes, you will be prompted to use a Public IP or DNS entry.  Select DNS (use the up/down arrows and space to toggle) and enter the name for your DDNS entry, e.g. `greedypetey.hopto.org`.
 
 Follow the defaults until you get to the DNS provider.  If you installed `Pihole` earlier, select Custom and enter `172.16.0.75,8.8.4.4`, otherwise just select `Google` and follow the prompts.  Either use the prompt to reboot, or cycle the power to manually reboot.
 
