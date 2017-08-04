@@ -126,12 +126,6 @@ Follow the defaults until you get to the DNS provider.  If you installed `Pihole
 
 You will need some way of getting your OpenVPN certificates off of your system.  The easiest way to do this is to mail them from the command prompt.  If you don't already have a Gmail account, set one up.  You may wish to setup a new one just for mailing certificates.
 
-# Configure your router
-Configure port forwarding on your router to forward port 1194 (UDP) to the IP address of your odroid.  If you setup `Pihole` change your router's DNS settings to point to the IP address of your odroid.  It may look something like this.  Note the second line, which points to Google's DNS server
-
-    172.168.0.75
-    8.8.4.4
-
 # Mail a copy of your certificate to yourself
 
 You need a way to get your client certificates off your VPN device.  You could setup a FTP or other type of server, but why go through the hassle?  Just email them to yourself.
@@ -173,6 +167,12 @@ When it asks for a name for your client certificate, give it one, e.g. `AngelosS
 Now issue the following command (replace the value with your email address and the name of your cert)
 
     mpack -s subject /home/odroid/ovpns/AngelosSucks.ovpn mail@example.com
+
+# Configure your router
+Configure port forwarding on your router to forward port 1194 (UDP) to the IP address of your odroid.  If you setup `Pihole` change your router's DNS settings to point to the IP address of your odroid.  It may look something like this.  Note the second line, which points to Google's DNS server
+
+    172.168.0.75
+    8.8.4.4
 
 # Setup your Client to use OpenVPN
 
