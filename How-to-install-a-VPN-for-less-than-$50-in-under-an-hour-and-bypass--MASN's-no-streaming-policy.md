@@ -178,12 +178,12 @@ Create mail configuration file
 Add these lines (changing `username` and `password` to their appropriate values)
 
 	root=username@gmail.com
-	mailhub=smtp.gmail.com:465
+	mailhub=smtp.gmail.com:587
 	rewriteDomain=gmail.com
-	AuthUser=username
-	AuthPass=password
+	AuthUser=username@gmail.com
+	AuthPass=<password>
 	FromLineOverride=YES
-	UseTLS=YES
+	UseSTARTTLS=YES
 
 Configure your Gmail account to [allow less secure apps](https://support.google.com/accounts/answer/6010255?hl=en) to access your account.
 
