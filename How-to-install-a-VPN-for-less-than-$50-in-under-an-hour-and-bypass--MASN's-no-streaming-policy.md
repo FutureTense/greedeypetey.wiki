@@ -147,6 +147,8 @@ Now visit the WebUI by browsing to http://172.16.0.75/admin and press `Login` on
 
     sudo pihole -g && sudo shutdown -r -t 00
 
+Afterwards, browse to http://pi.hole/admin login, navigate to settings, DNS settings, advanced DNS settngs and uncheck FQDN checkboxes
+
 # Install PiVPN
 
 PiVPN is a front end interface to setup and manages OpenVPN.
