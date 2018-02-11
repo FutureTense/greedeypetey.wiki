@@ -29,6 +29,11 @@ Use PuTTY or some other SSH terminal program to login to your odroid.  The usern
 
 The password is once again `odroid`.  You will need to take root access each time after you log in.
 
+You should change your password now.
+
+	sudo -i
+        passwd
+
 Note: When using the `nano` text editor, use the <CTRL> keys to save and edit.  For example, you can press `<ctrl>-x` to quit the program, whereupon you will be given the option of saving any changes you may have made. 
 
 First install curl.  This program is needed to help install other programs.
@@ -72,6 +77,34 @@ and replace entire file with
 	daemon_interval="300"
 
 At this point, it is a good idea to power cycle your device.  You can also issue `shutdown -r -t 00` to reboot the odroid.  After 300 seconds, you should see that [your DDNS entry](https://www.dynu.com/en-US/ControlPanel/DDNS) now points to your WAN IP address.  ddclient looks at your cache to determine if it needs to update the DDNS address.  So it won't update your external address unless it sees a change to your WAN address in the cache.  If you want to manually update, use `ddclient -force`.
+
+#### DDNS Using Google Domains
+
+I personally use Google Domains (which requires paying for a domain) and use `cron` to update my domains using a script.  You can manually set an ip by pasting the following in a browser, using your values.  Note, the username and password is NOT your google login, but the values for your Google DNS API.
+
+    https://username:password@domains.google.com/nic/update?hostname=example.com&myip=1.2.3.4
+
+First create a script to update your DNS entries.
+
+    nano /usr/local/bin/ggdns.sh
+
+and add your DNS entries. Note, your username/password combo is different for each entry.
+
+    curl -d '' https://user:pass@domains.google.com/nic/update?hostname=example.com
+    curl -d '' https://user:pass@domains.google.com/nic/update?hostname=foobar.example.com
+
+Save the file, then change the permissions of the script so it can execute:
+
+    chmod +x /usr/local/bin/ggdns/sh
+
+Next add an entry so this file will be scheduled to run:
+
+    crontab -e
+
+and enter the following, which will schedule the script to run every 5 minutes.
+
+    */5 * * * * /usr/local/bin/gddns.sh
+
   
 #### Install Pihole (optional)
 
