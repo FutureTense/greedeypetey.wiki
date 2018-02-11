@@ -32,7 +32,7 @@ The password is once again `odroid`.  You will need to take root access each tim
 You should change your password now.
 
 	sudo -i
-        passwd
+	passwd
 
 Note: When using the `nano` text editor, use the <CTRL> keys to save and edit.  For example, you can press `<ctrl>-x` to quit the program, whereupon you will be given the option of saving any changes you may have made. 
 
