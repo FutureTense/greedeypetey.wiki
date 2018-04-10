@@ -95,7 +95,7 @@ and add your DNS entries. Note, your username/password combo is different for ea
 
 Save the file, then change the permissions of the script so it can execute:
 
-    chmod +x /usr/local/bin/ggdns/sh
+    chmod +x /usr/local/bin/ggdns.sh
 
 Next add an entry so this file will be scheduled to run:
 
