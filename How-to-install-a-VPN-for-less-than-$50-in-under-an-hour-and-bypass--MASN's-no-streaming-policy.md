@@ -113,11 +113,7 @@ Pihole is only needed if you wish to use it for DNS resolution.  This allows you
 If all you care about is getting a VPN running to trick your cable provider thinking you are "in home", you can skip this step.
 
 	curl -sSL https://install.pi-hole.net | bash
-
-Follow the default prompts until you get to the part about setting the `Upstream DNS Provider`.  Select `Custom` and enter the following:
-
-    172.16.0.75, 8.8.4.4
-    
+   
 Follow the default prompts until you get to `Select Protocols` and disable Ipv6 (use the up/down arrows and press space to toggle).
 
 Select the rest of the default prompts and let the install continue EXCEPT for the static IP option.  If you don't want to assign the odroid a static IP (if you prefer to let your router assign IP addresses), then press <TAB> until you get to no.  Regardless of whether or not you use a static IP, just press <ENTER> at the rest of the prompts to continue the install.  When the Pihole UI finishes, and you are returned to the command prompt, enter the following to set a password for Pihole's web-ui.
