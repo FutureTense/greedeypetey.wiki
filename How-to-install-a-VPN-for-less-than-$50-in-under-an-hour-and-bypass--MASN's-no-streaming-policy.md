@@ -200,10 +200,9 @@ Now issue the following command (replace the value with your email address and t
     mpack -s subject /home/odroid/ovpns/AngelosSucks.ovpn mail@example.com
 
 # Configure your router
-Configure port forwarding on your router to forward port 1194 (UDP) to the IP address of your odroid.  If you setup `Pihole` change your router's DNS settings to point to the IP address of your odroid.  It may look something like this.  Note the second line, which points to Google's DNS server
+Configure port forwarding on your router to forward port 1194 (UDP) to the IP address of your odroid.  If you setup `Pihole` change your router's DNS settings to point to the IP address of your odroid.  This should be the **only** entry.
 
     172.168.0.75
-    8.8.4.4
 
 # Setup your Client to use OpenVPN
 
