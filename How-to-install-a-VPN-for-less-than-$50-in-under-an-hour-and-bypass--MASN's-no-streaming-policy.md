@@ -103,7 +103,7 @@ Next add an entry so this file will be scheduled to run:
 
 and enter the following, which will schedule the script to run every 5 minutes.
 
-    */5 * * * * /usr/local/bin/gddns.sh
+    */5 * * * * /usr/local/bin/ggdns.sh
 
   
 #### Install Pihole (optional)
